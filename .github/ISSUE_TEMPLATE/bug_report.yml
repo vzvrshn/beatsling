@@ -1,0 +1,24 @@
+name: Ошибка BeatSling
+description: Сообщи об ошибке установки, скачивания или переноса бита на дорожку
+title: "[Ошибка]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Версии
+      description: BeatSling, операционная система, FL Studio или Ableton Live
+      placeholder: BeatSling 0.1.1, Windows 11 x64, FL Studio …
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Как воспроизвести
+      description: Что сделал, что ожидал и что произошло?
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Текст ошибки или скриншот
+      description: Не прикладывай приватные ссылки, токены, пароли или личные пути.

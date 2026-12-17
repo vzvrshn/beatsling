@@ -1,0 +1,31 @@
+name: Build BeatSling ready packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/**']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build and test
+        shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - name: Packaging tests
+        run: python -m unittest discover -s tests -p test_*.py -v
+      - name: Fetch and verify bundled tools
+        shell: pwsh
+        run: ./scripts/fetch-tools-windows.ps1
+      - name: Create ready package
+        run: python -m scripts.package --plugin build-windows/BeatSling_artefacts/Release/VST3/BeatSling.vst3 --tools .cache/tools/windows-x64 --platform windows-x64
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: BeatSling-windows-x64
+          path: dist/*
+          if-no-files-found: error

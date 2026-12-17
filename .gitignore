@@ -1,0 +1,9 @@
+/build*/
+/.tooling/
+/dist/
+/.superpowers/
+/.cache/
+*.user
+*.log
+__pycache__/
+*.pyc
